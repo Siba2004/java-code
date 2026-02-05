@@ -1,0 +1,40 @@
+package pack;
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+public class Q3 implements ActionListener{
+	JFrame frame;
+	JLabel l1,l2,l3;
+	JButton btn1,btn2,btn3,btn4;
+	JTextField tf1,tf2;
+	Q3(){
+		frame=new JFrame("Calculator");
+		frame.setSize(500,500);
+		frame.setLocation(300,200);
+		frame.setLayout(null);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		l1=new JLabel("Enter fast number : ");
+		l1.setBounds(10, 20, 300, 20);
+		frame.add(l1);
+		
+		tf1=new JTextField();
+		tf1.setBounds(10,50,300,20);
+		frame.add(tf1);
+		
+		l2=new JLabel("Enter second number : ");
+		l2.setBounds(10, 80,300, 20);
+		frame.add(l2);
+		
+		tf2=new JTextField();
+		tf2.setBounds(10,110,300,20);
+		frame.add(tf2);
+		
+		frame.setVisible(true);
+	}
+	public static void main(String[] args) {
+		new Q3();
+	}
+	public void actionPerformed(ActionEvent e) {
+	}
+}

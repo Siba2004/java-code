@@ -1,0 +1,71 @@
+package pack;
+
+package pack;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.ArrayList;
+
+public class ex1 extends JFrame {
+    private JTextField nameField, emailField;
+    private JButton addButton;
+    private JTable table;
+    private DefaultTableModel tableModel;
+    private java.util.List<String[]> userList = new ArrayList<>();
+
+    public ex1() {
+        setTitle("Simple Swing App");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(400, 300);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout());
+
+        // Top Panel
+        JPanel inputPanel = new JPanel(new GridLayout(3, 2));
+        inputPanel.add(new JLabel("Name:"));
+        nameField = new JTextField();
+        inputPanel.add(nameField);
+
+        inputPanel.add(new JLabel("Email:"));
+        emailField = new JTextField();
+        inputPanel.add(emailField);
+
+        addButton = new JButton("Add User");
+        inputPanel.add(addButton);
+
+        add(inputPanel, BorderLayout.NORTH);
+
+        // Table setup
+        tableModel = new DefaultTableModel(new String[]{"Name", "Email"}, 0);
+        table = new JTable(tableModel);
+        add(new JScrollPane(table), BorderLayout.CENTER);
+
+        // Button action
+        addButton.addActionListener(e -> addUser());
+
+        setVisible(true);
+    }
+
+    private void addUser() {
+        String name = nameField.getText();
+        String email = emailField.getText();
+
+        if (name.isEmpty() || email.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill in both fields.");
+            return;
+        }
+
+        userList.add(new String[]{name, email});
+        tableModel.addRow(new Object[]{name, email});
+
+        nameField.setText("");
+        emailField.setText("");
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(ex1::new);
+    }
+}
+

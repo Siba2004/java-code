@@ -1,0 +1,31 @@
+package pack;
+import javax.swing.*;
+import java.awt.color.*;
+import java.awt.event.*;
+public class Q2 implements ActionListener{
+	JFrame frame;
+	JLabel l1,l2;
+	JButton btn1;
+	JTextField tf;
+	public Q2() {
+		frame=new JFrame("Welcome");
+		frame.setSize(500,500);
+		frame.setLocation(200,300);
+		frame.setLayout(null);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		l1=new JLabel("Enter your name ");
+		l1.setBounds(10, 20, 200, 20);
+		frame.add(l1);
+		
+		frame.setVisible(true);
+	}
+	public static void main(String[] args) {
+		new Q2();
+
+	}
+	public void actionPerformed(ActionEvent e) {
+		
+	}
+
+}
